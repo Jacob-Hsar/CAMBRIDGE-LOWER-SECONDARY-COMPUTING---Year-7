@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House of J&S Computer Training Center - Exam</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Header & Logo Styling */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            margin-bottom: 15px;
+        }
+
+        .logo-img {
+            max-width: 140px;
+            height: auto;
+            object-fit: contain;
+            /* ကျောင်း Logo ကို ပုံစံလှလှလေးဖြစ်အောင် border-radius ထည့်ထားပါတယ် */
+            border-radius: 8px; 
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            margin: 5px 0;
+            font-size: 26px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header h2 {
+            color: var(--secondary-color);
+            margin: 5px 0 0 0;
+            font-size: 18px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .student-info input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 6px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .question-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .marks-badge {
+            float: right;
+            background: #e0e7ff;
+            color: var(--primary-color);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'Consolas', monospace;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background: #f9fafb;
+        }
+
+        .exam-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .exam-table th, .exam-table td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .exam-table th {
+            background: #f8fafc;
+        }
+
+        .code-block {
+            background: #27272a;
+            color: #f4f4f5;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            white-space: pre;
+            margin: 10px 0;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        #result-panel {
+            display: none;
+            background: #ecfdf5;
+            border: 2px solid var(--success-color);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--success-color);
+            margin: 10px 0;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .correct-bg { background-color: #d1fae5 !important; border-color: var(--success-color) !important; }
+        .incorrect-bg { background-color: #fee2e2 !important; border-color: var(--danger-color) !important; }
+        .feedback { font-size: 13px; font-weight: bold; margin-top: 8px; display: none; }
+        .feedback.correct { color: var(--success-color); }
+        .feedback.incorrect { color: var(--danger-color); }
+
+        .logo-img {
+        width: 100%;
+        max-width: 200px; /* 240 နေရာမှာ 280 သို့မဟုတ် 300 စသည်ဖြင့် ပြောင်းလဲနိုင်ပါတယ် */
+        height: auto;
+        object-fit: contain;
+        border-radius: 8px; 
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- ================= HEADER SECTION WITH LOGO ================= -->
+    <div class="header">
+        <div class="logo-container">
+            <!-- ⚠️ ကျောင်း logo ပုံထည့်ရန်: src="logo.png" စသည်ဖြင့် မိမိပုံလမ်းကြောင်း ပြောင်းပေးပါ -->
+            <img class="logo-img" src="logo1.png" alt="House of J&S Logo">
+        </div>
+        <h1>House of J&S Computer Training Center</h1>
+        <h2>Cambridge Lower Secondary Computing <br>  END OF YEAR EXAMINATION <br> Year 7</h2>
+        <p><strong>Time Allowed:</strong> 1 Hour 30 Minutes | <strong>Total Marks:</strong> 80 Marks</p>
+    </div>
+
+    <!-- Student Meta Data -->
+    <div class="student-info">
+        <input type="text" id="student-name" placeholder="Candidate Name" required>
+        <input type="text" id="center-num" placeholder="Center Number" required>
+        <input type="text" id="candidate-num" placeholder="Candidate Number" required>
+    </div>
+
+    <!-- Live Dashboard Results -->
+    <div id="result-panel">
+        <h2>🎉 Examination Completed!</h2>
+        <p id="student-summary"></p>
+        <div class="score-display" id="total-score">0 / 80</div>
+        <h3 id="grade-display">Grade: </h3>
+        <p>မေးခွန်းတစ်ခုချင်းစီရဲ့ အဖြေမှန်/မှား ပြန်လည်သုံးသပ်ချက်ကို အောက်တွင် ကြည့်ရှုနိုင်ပါတယ်။</p>
+    </div>
+
+    <form id="quiz-form" onsubmit="event.preventDefault(); gradeExam();">
+        
+        <!-- ================= SECTION A ================= -->
+        <div class="section-title">Section A: Computer Systems & Data Representation [20 Marks]</div>
+
+        <div class="question-card" id="div-q1">
+            <span class="marks-badge">1 Mark</span>
+            <div class="question-text">Q1. Which of the following is an example of systems software?</div>
+            <div class="options-group">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A. Web Browser</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B. Operating System</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C. Spreadsheet Software</label>
+                <label class="option-label"><input type="radio" name="q1" value="D"> D. Presentation Software</label>
+            </div>
+            <div class="feedback" id="fb-q1"></div>
+        </div>
+
+        <div class="question-card" id="div-q2">
+            <span class="marks-badge">1 Mark</span>
+            <div class="question-text">Q2. Identify the internal hardware component responsible for carrying out instructions and processing data.</div>
+            <input type="text" id="q2" placeholder="Your answer...">
+            <div class="feedback" id="fb-q2"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">Q3. A computer uses binary to represent data.</div>
+            
+            <div style="margin-left: 15px;" id="div-q3a1">
+                <p><strong>(a) (i)</strong> Convert binary <strong>1011₂</strong> to decimal: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q3a1" placeholder="Decimal answer...">
+                <div class="feedback" id="fb-q3a1"></div>
+            </div>
+            <div style="margin-left: 15px; margin-top: 15px;" id="div-q3a2">
+                <p><strong>(a) (ii)</strong> Convert binary <strong>0110₂</strong> to decimal: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q3a2" placeholder="Decimal answer...">
+                <div class="feedback" id="fb-q3a2"></div>
+            </div>
+            <div style="margin-left: 15px; margin-top: 15px;" id="div-q3b1">
+                <p><strong>(b) (i)</strong> Convert decimal <strong>12₁₀</strong> to 8-bit binary: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q3b1" placeholder="8-bit binary answer...">
+                <div class="feedback" id="fb-q3b1"></div>
+            </div>
+            <div style="margin-left: 15px; margin-top: 15px;" id="div-q3b2">
+                <p><strong>(b) (ii)</strong> Convert decimal <strong>45₁₀</strong> to 8-bit binary: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q3b2" placeholder="8-bit binary answer...">
+                <div class="feedback" id="fb-q3b2"></div>
+            </div>
+        </div>
+
+        <div class="question-card" id="div-q4">
+            <span class="marks-badge">3 Marks</span>
+            <div class="question-text">Q4. Define the term <u>Operating System (OS)</u> and state <u>two</u> key functions it performs.</div>
+            <p><strong>Definition (1 Mark):</strong></p>
+            <textarea id="q4-def" rows="2" placeholder="Type definition here..."></textarea>
+            <p><strong>Two Functions (2 Marks):</strong></p>
+            <textarea id="q4-fn" rows="2" placeholder="Type two functions here..."></textarea>
+            <div class="feedback" id="fb-q4"></div>
+        </div>
+
+        <div class="question-card" id="div-q5">
+            <div class="question-text">Q5. Digital images and representation.</div>
+            <div style="margin-left:15px;" id="div-q5a">
+                <p><strong>(a)</strong> What is the technical term for tiny dots of color in an image? <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q5a" placeholder="Your answer...">
+                <div class="feedback" id="fb-q5a"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q5b">
+                <p><strong>(b)</strong> Explain how a black-and-white image is represented in binary. <span class="marks-badge">2 Marks</span></p>
+                <textarea id="q5b" rows="2" placeholder="Type explanation..."></textarea>
+                <div class="feedback" id="fb-q5b"></div>
+            </div>
+        </div>
+
+        <!-- ================= SECTION B ================= -->
+        <div class="section-title">Section B: Computational Thinking & Algorithms [20 Marks]</div>
+
+        <div class="question-card" id="div-q8">
+            <span class="marks-badge">4 Marks</span>
+            <div class="question-text">Q8. Match the computational thinking terms with their correct definitions.</div>
+            <table class="exam-table">
+                <tr><th>Term</th><th>Select Correct Definition Letter</th></tr>
+                <tr><td>1. Decomposition</td><td><select id="q8-1"><option value="">--Choose--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></td></tr>
+                <tr><td>2. Pattern Recognition</td><td><select id="q8-2"><option value="">--Choose--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></td></tr>
+                <tr><td>3. Abstraction</td><td><select id="q8-3"><option value="">--Choose--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></td></tr>
+                <tr><td>4. Algorithmic Thinking</td><td><select id="q8-4"><option value="">--Choose--</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></td></tr>
+            </table>
+            <p style="font-size:13px; color:#555; margin-top:10px;">
+                *A: Focus on important details | B: Break problem down | C: Step-by-step logic | D: Look for similarities.
+            </p>
+            <div class="feedback" id="fb-q8"></div>
+        </div>
+
+        <div class="question-card">
+            <div class="question-text">Q9. Examine the flowchart system checking an exam score (Pass >= 50).</div>
+            <div class="code-block">
+  [Start] -> [Read Score] -> Is Score >= 50? 
+                              | YES -> Print "Pass" -> [End]
+                              | NO  -> Print "Fail" -> [End]</div>
+            
+            <div style="margin-left:15px;" id="div-q9a">
+                <p><strong>(a)</strong> Shape used for a decision/condition: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q9a" placeholder="Shape name...">
+                <div class="feedback" id="fb-q9a"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q9b">
+                <p><strong>(b)</strong> Output if Score is 49: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q9b" placeholder="Output...">
+                <div class="feedback" id="fb-q9b"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q9c">
+                <p><strong>(c)</strong> Output if Score is 50: <span class="marks-badge">1 Mark</span></p>
+                <input type="text" id="q9c" placeholder="Output...">
+                <div class="feedback" id="fb-q9c"></div>
+            </div>
+        </div>
+
+        <div class="question-card" id="div-q10">
+            <span class="marks-badge">5 Marks</span>
+            <div class="question-text">Q10. Write Pseudocode or Structured English for an algorithm that takes a password and verifies if it matches "CIE2026" to grant access.</div>
+            <textarea id="q10" rows="5" placeholder="Write pseudocode here..."></textarea>
+            <div class="feedback" id="fb-q10"></div>
+        </div>
+
+        <div class="question-card" id="div-q11">
+            <span class="marks-badge">6 Marks</span>
+            <div class="question-text">Q11. Trace Table Calculation.</div>
+            <div class="code-block">Count = 1, Total = 0
+WHILE Count <= 4 DO
+    Total = Total + Count
+    Count = Count + 1
+ENDWHILE</div>
+            <p>Fill in final values at the completion of each iteration block:</p>
+            <table class="exam-table">
+                <tr><th>Iteration</th><th>Count</th><th>Total</th></tr>
+                <tr><td>Iteration 1</td><td><input type="text" id="t-c1" style="width:70px"></td><td><input type="text" id="t-t1" style="width:70px"></td></tr>
+                <tr><td>Iteration 2</td><td><input type="text" id="t-c2" style="width:70px"></td><td><input type="text" id="t-t2" style="width:70px"></td></tr>
+                <tr><td>Iteration 3</td><td><input type="text" id="t-c3" style="width:70px"></td><td><input type="text" id="t-t3" style="width:70px"></td></tr>
+                <tr><td>Iteration 4</td><td><input type="text" id="t-c4" style="width:70px"></td><td><input type="text" id="t-t4" style="width:70px"></td></tr>
+            </table>
+            <div class="feedback" id="fb-q11"></div>
+        </div>
+
+        <!-- ================= SECTION C ================= -->
+        <div class="section-title">Section C: Programming with Python [25 Marks]</div>
+
+        <div class="question-card">
+            <div class="question-text">Q12. Variables and Data Types.</div>
+            <div style="margin-left:15px;" id="div-q12a">
+                <p><strong>(a)</strong> State data types of: <code>age = 13</code>, <code>price = 19.99</code>, <code>name = "Aung Aung"</code> <span class="marks-badge">3 Marks</span></p>
+                Type of age: <input type="text" id="q12a-1" placeholder="e.g. integer" style="width:200px; margin-bottom:10px;"><br>
+                Type of price: <input type="text" id="q12a-2" placeholder="e.g. float" style="width:200px; margin-bottom:10px;"><br>
+                Type of name: <input type="text" id="q12a-3" placeholder="e.g. string" style="width:200px;">
+                <div class="feedback" id="fb-q12a"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:20px;" id="div-q12b">
+                <p><strong>(b)</strong> Which variable name is <strong>invalid</strong> in Python? <span class="marks-badge">1 Mark</span></p>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q12b" value="A"> A. user_name</label>
+                    <label class="option-label"><input type="radio" name="q12b" value="B"> B. 1st_score</label>
+                    <label class="option-label"><input type="radio" name="q12b" value="C"> C. totalScore</label>
+                    <label class="option-label"><input type="radio" name="q12b" value="D"> D. item2</label>
+                </div>
+                <div class="feedback" id="fb-q12b"></div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <span class="marks-badge">6 Marks</span>
+            <div class="question-text">Q13. Predict Python Outputs.</div>
+            <div style="margin-left:15px;" id="div-q13a">
+                <p><strong>(a)</strong> Output of code: <code>x = 10; y = 5; print(x + y * 2)</code></p>
+                <input type="text" id="q13a" placeholder="Output value...">
+                <div class="feedback" id="fb-q13a"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q13b">
+                <p><strong>(b)</strong> Output: <code>greeting = "Hello"; name = "Grade 7"; print(greeting + " " + name)</code></p>
+                <input type="text" id="q13b" placeholder="Output text...">
+                <div class="feedback" id="fb-q13b"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q13c">
+                <p><strong>(c)</strong> Output: <code>temp = 32; if temp > 30: print("Hot") else: print("Normal")</code></p>
+                <input type="text" id="q13c" placeholder="Output...">
+                <div class="feedback" id="fb-q13c"></div>
+            </div>
+        </div>
+
+        <div class="question-card" id="div-q14">
+            <span class="marks-badge">4 Marks</span>
+            <div class="question-text">Q14. Identify & correct the two errors in this snippet:</div>
+            <div class="code-block">1  userAge = input("Enter your age: ")
+2  if userAge >= 18
+3  print("You can vote!")</div>
+            <textarea id="q14" rows="2" placeholder="State lines with errors and correct them..."></textarea>
+            <div class="feedback" id="fb-q14"></div>
+        </div>
+
+        <div class="question-card" id="div-q15">
+            <span class="marks-badge">11 Marks</span>
+            <div class="question-text">Q15. Python Code Challenge: Request an exam mark. Convert to int. If >= 80 print "Grade A", if >= 50 print "Grade B", else print "Needs Improvement".</div>
+            <textarea id="q15" rows="8" placeholder="# Write your full Python solution script here..."></textarea>
+            <div class="feedback" id="fb-q15"></div>
+        </div>
+
+        <!-- ================= SECTION D ================= -->
+        <div class="section-title">Section D: Digital Literacy, Networks & Safety [15 Marks]</div>
+
+        <div class="question-card" id="div-q16">
+            <span class="marks-badge">3 Marks</span>
+            <div class="question-text">Q16. Distinguish between the Internet and the World Wide Web (WWW).</div>
+            <textarea id="q16" rows="3" placeholder="Explain the primary differences..."></textarea>
+            <div class="feedback" id="fb-q16"></div>
+        </div>
+
+        <div class="question-card" id="div-q17">
+            <div class="question-text">Q17. Cyber Security Essentials.</div>
+            <div style="margin-left:15px;" id="div-q17a">
+                <p><strong>(a)</strong> Explain what is meant by a <strong>Phishing</strong> attack. <span class="marks-badge">2 Marks</span></p>
+                <textarea id="q17a" rows="2" placeholder="Your explanation..."></textarea>
+                <div class="feedback" id="fb-q17a"></div>
+            </div>
+            <div style="margin-left:15px; margin-top:15px;" id="div-q17b">
+                <p><strong>(b)</strong> State two ways to create a strong, secure password. <span class="marks-badge">2 Marks</span></p>
+                <input type="text" id="q17b" placeholder="e.g. use symbols, length...">
+                <div class="feedback" id="fb-q17b"></div>
+            </div>
+        </div>
+
+        <div class="question-card" id="div-q18">
+            <span class="marks-badge">4 Marks</span>
+            <div class="question-text">Q18. Explain the differences between sharing private data vs public data online. Provide an example of each.</div>
+            <textarea id="q18" rows="3" placeholder="Compare private and public data data paths..."></textarea>
+            <div class="feedback" id="fb-q18"></div>
+        </div>
+
+        <div class="question-card" id="div-q19">
+            <span class="marks-badge">4 Marks</span>
+            <div class="question-text">Q19. Why is it vital to evaluate website reliability for school projects? State two reliability signs.</div>
+            <textarea id="q19" rows="3" placeholder="Type answer here..."></textarea>
+            <div class="feedback" id="fb-q19"></div>
+        </div>
+
+        <button type="submit" class="submit-btn">🔴 SUBMIT EXAMINATION PAPER</button>
+    </form>
+</div>
+
+<script>
+    function formatStr(str) {
+        return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function verifyKeywords(text, keywords) {
+        let matchCount = 0;
+        let formatted = formatStr(text);
+        keywords.forEach(kw => {
+            if (formatted.includes(kw.toLowerCase())) matchCount++;
+        });
+        return matchCount;
+    }
+
+    function gradeExam() {
+        let score = 0;
+
+        // Q1 (MCQ)
+        let q1Ans = document.querySelector('input[name="q1"]:checked')?.value;
+        let divQ1 = document.getElementById('div-q1');
+        let fbQ1 = document.getElementById('fb-q1');
+        fbQ1.style.display = "block";
+        if (q1Ans === "B") { score += 1; divQ1.className = "question-card correct-bg"; fbQ1.innerHTML = "Correct! (1/1 Mark)"; fbQ1.className="feedback correct"; }
+        else { divQ1.className = "question-card incorrect-bg"; fbQ1.innerHTML = "Incorrect. Correct Answer: B. Operating System"; fbQ1.className="feedback incorrect"; }
+
+        // Q2 (Short Answer)
+        let q2Ans = formatStr(document.getElementById('q2').value);
+        let divQ2 = document.getElementById('div-q2');
+        let fbQ2 = document.getElementById('fb-q2');
+        fbQ2.style.display = "block";
+        if (q2Ans.includes("cpu") || q2Ans.includes("central processing unit") || q2Ans.includes("microprocessor")) { score += 1; divQ2.className = "question-card correct-bg"; fbQ2.innerHTML = "Correct! (1/1 Mark)"; fbQ2.className="feedback correct"; }
+        else { divQ2.className = "question-card incorrect-bg"; fbQ2.innerHTML = "Incorrect. Answer: CPU / Central Processing Unit"; fbQ2.className="feedback incorrect"; }
+
+        // Q3 Binary & Denary conversions
+        let a1 = formatStr(document.getElementById('q3a1').value);
+        if (a1 === "11") { score += 1; document.getElementById('fb-q3a1').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q3a1').className="feedback correct"; } else { document.getElementById('fb-q3a1').innerHTML="❌ Incorrect. Answer: 11"; document.getElementById('fb-q3a1').className="feedback incorrect"; }
+        document.getElementById('fb-q3a1').style.display="block";
+
+        let a2 = formatStr(document.getElementById('q3a2').value);
+        if (a2 === "6") { score += 1; document.getElementById('fb-q3a2').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q3a2').className="feedback correct"; } else { document.getElementById('fb-q3a2').innerHTML="❌ Incorrect. Answer: 6"; document.getElementById('fb-q3a2').className="feedback incorrect"; }
+        document.getElementById('fb-q3a2').style.display="block";
+
+        let b1 = formatStr(document.getElementById('q3b1').value).replace(/[^0-1]/g, '');
+        if (b1 === "00001100" || b1 === "1100") { score += 1; document.getElementById('fb-q3b1').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q3b1').className="feedback correct"; } else { document.getElementById('fb-q3b1').innerHTML="❌ Incorrect. Answer: 00001100"; document.getElementById('fb-q3b1').className="feedback incorrect"; }
+        document.getElementById('fb-q3b1').style.display="block";
+
+        let b2 = formatStr(document.getElementById('q3b2').value).replace(/[^0-1]/g, '');
+        if (b2 === "00101101" || b2 === "101101") { score += 1; document.getElementById('fb-q3b2').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q3b2').className="feedback correct"; } else { document.getElementById('fb-q3b2').innerHTML="❌ Incorrect. Answer: 00101101"; document.getElementById('fb-q3b2').className="feedback incorrect"; }
+        document.getElementById('fb-q3b2').style.display="block";
+
+        // Q4 Long Answer - Operating System
+        let q4Def = document.getElementById('q4-def').value;
+        let q4Fn = document.getElementById('q4-fn').value;
+        let fbQ4 = document.getElementById('fb-q4');
+        let q4Score = 0;
+        if (verifyKeywords(q4Def, ["software", "hardware", "manage", "interface", "system resource"]) >= 1) q4Score += 1;
+        if (verifyKeywords(q4Fn, ["file", "memory", "device", "interface", "user", "security", "driver", "input", "output"]) >= 2) q4Score += 2;
+        else if (verifyKeywords(q4Fn, ["file", "memory", "device", "interface", "user"]) >= 1) q4Score += 1;
+        score += q4Score;
+        fbQ4.style.display = "block";
+        fbQ4.innerHTML = `Auto-graded Result: (${q4Score}/3 Marks). <br>Answer Guide - Def: Software that manages hardware. Functions: File, Memory, and Device Management.`;
+        fbQ4.className = q4Score >= 2 ? "feedback correct" : "feedback incorrect";
+
+        // Q5 Pixels
+        let q5a = formatStr(document.getElementById('q5a').value);
+        if (q5a.includes("pixel")) { score += 1; document.getElementById('fb-q5a').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q5a').className="feedback correct"; } else { document.getElementById('fb-q5a').innerHTML="❌ Incorrect. Answer: Pixel"; document.getElementById('fb-q5a').className="feedback incorrect"; }
+        document.getElementById('fb-q5a').style.display="block";
+
+        let q5b = document.getElementById('q5b').value;
+        let q5bScore = 0;
+        if (verifyKeywords(q5b, ["bit", "0", "1", "binary", "black", "white", "pixel"]) >= 2) q5bScore = 2;
+        else if (verifyKeywords(q5b, ["bit", "0", "1", "black", "white"]) >= 1) q5bScore = 1;
+        score += q5bScore;
+        document.getElementById('fb-q5b').innerHTML = `Auto-graded Result: (${q5bScore}/2 Marks). <br>Guide: Each pixel uses 1 bit (0 for black, 1 for white).`;
+        document.getElementById('fb-q5b').className = q5bScore === 2 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q5b').style.display="block";
+
+        // Q8 Matching Block
+        let m1 = document.getElementById('q8-1').value;
+        let m2 = document.getElementById('q8-2').value;
+        let m3 = document.getElementById('q8-3').value;
+        let m4 = document.getElementById('q8-4').value;
+        let q8Score = 0;
+        if (m1 === "B") q8Score++;
+        if (m2 === "D") q8Score++;
+        if (m3 === "A") q8Score++;
+        if (m4 === "C") q8Score++;
+        score += q8Score;
+        let fbQ8 = document.getElementById('fb-q8');
+        fbQ8.style.display = "block";
+        fbQ8.innerHTML = `Matching Result: (${q8Score}/4 Marks). Correct Sequence: 1->B, 2->D, 3->A, 4->C`;
+        fbQ8.className = q8Score === 4 ? "feedback correct" : "feedback incorrect";
+
+        // Q9 Flowchart Blocks
+        let q9a = formatStr(document.getElementById('q9a').value);
+        if (q9a.includes("diamond") || q9a.includes("rhombus")) { score += 1; document.getElementById('fb-q9a').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q9a').className="feedback correct"; } else { document.getElementById('fb-q9a').innerHTML="❌ Answer: Diamond / Rhombus"; document.getElementById('fb-q9a').className="feedback incorrect"; }
+        document.getElementById('fb-q9a').style.display="block";
+
+        let q9b = formatStr(document.getElementById('q9b').value);
+        if (q9b === "fail") { score += 1; document.getElementById('fb-q9b').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q9b').className="feedback correct"; } else { document.getElementById('fb-q9b').innerHTML="❌ Answer: Fail"; document.getElementById('fb-q9b').className="feedback incorrect"; }
+        document.getElementById('fb-q9b').style.display="block";
+
+        let q9c = formatStr(document.getElementById('q9c').value);
+        if (q9c === "pass") { score += 1; document.getElementById('fb-q9c').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q9c').className="feedback correct"; } else { document.getElementById('fb-q9c').innerHTML="❌ Answer: Pass"; document.getElementById('fb-q9c').className="feedback incorrect"; }
+        document.getElementById('fb-q9c').style.display="block";
+
+        // Q10 Pseudocode Keyword Grader
+        let q10Text = document.getElementById('q10').value;
+        let q10Score = 0;
+        if (verifyKeywords(q10Text, ["input", "read"]) >= 1) q10Score++;
+        if (verifyKeywords(q10Text, ["if", "check"]) >= 1) q10Score++;
+        if (verifyKeywords(q10Text, ["cie2026"]) >= 1) q10Score++;
+        if (verifyKeywords(q10Text, ["access granted", "print"]) >= 1) q10Score++;
+        if (verifyKeywords(q10Text, ["else", "access denied"]) >= 1) q10Score++;
+        score += q10Score;
+        document.getElementById('fb-q10').innerHTML = `Pseudocode Logic Evaluation: (${q10Score}/5 Marks). Structure requires Input, Check string "CIE2026", and true/false paths.`;
+        document.getElementById('fb-q10').className = q10Score >= 4 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q10').style.display="block";
+
+        // Q11 Trace Table
+        let tc1 = formatStr(document.getElementById('t-c1').value);
+        let tt1 = formatStr(document.getElementById('t-t1').value);
+        let tc2 = formatStr(document.getElementById('t-c2').value);
+        let tt2 = formatStr(document.getElementById('t-t2').value);
+        let tc3 = formatStr(document.getElementById('t-c3').value);
+        let tt3 = formatStr(document.getElementById('t-t3').value);
+        let tc4 = formatStr(document.getElementById('t-c4').value);
+        let tt4 = formatStr(document.getElementById('t-t4').value);
+        
+        let q11Score = 0;
+        if (tc1 === "2" && tt1 === "1") q11Score += 1.5;
+        if (tc2 === "3" && tt2 === "3") q11Score += 1.5;
+        if (tc3 === "4" && tt3 === "6") q11Score += 1.5;
+        if (tc4 === "5" && tt4 === "10") q11Score += 1.5;
+        score += q11Score;
+        document.getElementById('fb-q11').innerHTML = `Trace Table Assessment: (${q11Score}/6 Marks). Correct states per row -> (2,1), (3,3), (4,6), (5,10).`;
+        document.getElementById('fb-q11').className = q11Score === 6 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q11').style.display="block";
+
+        // Q12 Python Data Types
+        let dt1 = formatStr(document.getElementById('q12a-1').value);
+        let dt2 = formatStr(document.getElementById('q12a-2').value);
+        let dt3 = formatStr(document.getElementById('q12a-3').value);
+        let q12aScore = 0;
+        if (dt1.includes("int")) q12aScore++;
+        if (dt2.includes("float") || dt2.includes("real")) q12aScore++;
+        if (dt3.includes("str")) q12aScore++;
+        score += q12aScore;
+        document.getElementById('fb-q12a').innerHTML = `Data Type Scores: (${q12aScore}/3 Marks). Core mappings: int, float, str.`;
+        document.getElementById('fb-q12a').className = q12aScore === 3 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q12a').style.display="block";
+
+        // Q12b Validation
+        let q12bAns = document.querySelector('input[name="q12b"]:checked')?.value;
+        if (q12bAns === "B") { score += 1; document.getElementById('fb-q12b').innerHTML="✔ Correct (1 Mark)"; document.getElementById('fb-q12b').className="feedback correct"; }
+        else { document.getElementById('fb-q12b').innerHTML="❌ Answer: B. 1st_score"; document.getElementById('fb-q12b').className="feedback incorrect"; }
+        document.getElementById('fb-q12b').style.display="block";
+
+        // Q13 Python Predictions
+        let q13a = formatStr(document.getElementById('q13a').value);
+        if (q13a === "20") { score += 2; document.getElementById('fb-q13a').innerHTML="✔ Correct (2 Marks)"; document.getElementById('fb-q13a').className="feedback correct"; } else { document.getElementById('fb-q13a').innerHTML="❌ Answer: 20"; document.getElementById('fb-q13a').className="feedback incorrect"; }
+        document.getElementById('fb-q13a').style.display="block";
+
+        let q13b = formatStr(document.getElementById('q13b').value).replace(/['"]/g, '');
+        if (q13b === "hello grade 7") { score += 2; document.getElementById('fb-q13b').innerHTML="✔ Correct (2 Marks)"; document.getElementById('fb-q13b').className="feedback correct"; } else { document.getElementById('fb-q13b').innerHTML="❌ Answer: Hello Grade 7"; document.getElementById('fb-q13b').className="feedback incorrect"; }
+        document.getElementById('fb-q13b').style.display="block";
+
+        let q13c = formatStr(document.getElementById('q13c').value).replace(/['"]/g, '');
+        if (q13c === "hot") { score += 2; document.getElementById('fb-q13c').innerHTML="✔ Correct (2 Marks)"; document.getElementById('fb-q13c').className="feedback correct"; } else { document.getElementById('fb-q13c').innerHTML="❌ Answer: Hot"; document.getElementById('fb-q13c').className="feedback incorrect"; }
+        document.getElementById('fb-q13c').style.display="block";
+
+        // Q14 Syntax Correction Grader
+        let q14Text = document.getElementById('q14').value;
+        let q14Score = 0;
+        if (verifyKeywords(q14Text, ["colon", ":", "line 2"]) >= 1) q14Score += 2;
+        if (verifyKeywords(q14Text, ["indent", "space", "line 3"]) >= 1) q14Score += 2;
+        score += q14Score;
+        document.getElementById('fb-q14').innerHTML = `Syntax Review: (${q14Score}/4 Marks). Guide: Missing colon on Line 2; Missing indentation on Line 3.`;
+        document.getElementById('fb-q14').className = q14Score === 4 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q14').style.display="block";
+
+        // Q15 Python Architecture Challenge
+        let q15Text = document.getElementById('q15').value;
+        let q15Score = 0;
+        if (verifyKeywords(q15Text, ["input", "mark"]) >= 2) q15Score += 2;
+        if (verifyKeywords(q15Text, ["int"]) >= 1) q15Score += 2;
+        if (verifyKeywords(q15Text, ["if mark >= 80", "if mark>=80", "if(mark>=80)"]) >= 1) q15Score += 2;
+        if (verifyKeywords(q15Text, ["elif mark >= 50", "elif mark>=50", "elif(mark>=50)"]) >= 1) q15Score += 3;
+        if (verifyKeywords(q15Text, ["else"]) >= 1) q15Score += 2;
+        score += q15Score;
+        document.getElementById('fb-q15').innerHTML = `Script Evaluation Engine: (${q15Score}/11 Marks). Target validation matrix criteria checked.`;
+        document.getElementById('fb-q15').className = q15Score >= 8 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q15').style.display="block";
+
+        // Section D: Q16 Internet vs WWW
+        let q16Text = document.getElementById('q16').value;
+        let q16Score = 0;
+        if (verifyKeywords(q16Text, ["hardware", "network", "infrastructure", "physical", "cable"]) >= 1) q16Score += 1.5;
+        if (verifyKeywords(q16Text, ["webpage", "page", "service", "http", "hyperlink", "software"]) >= 1) q16Score += 1.5;
+        score += q16Score;
+        document.getElementById('fb-q16').innerHTML = `Infrastructure evaluation: (${q16Score}/3 Marks). Guide: Internet is hardware infrastructure; WWW is information service layer of pages.`;
+        document.getElementById('fb-q16').className = q16Score === 3 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q16').style.display="block";
+
+        // Q17 Cyber Security Essentials
+        let q17a = document.getElementById('q17a').value;
+        let q17aScore = 0;
+        if (verifyKeywords(q17a, ["fake", "trick", "steal", "email", "website", "scam", "sensitive", "password"]) >= 2) q17aScore = 2;
+        else if (verifyKeywords(q17a, ["fake", "trick", "email"]) >= 1) q17aScore = 1;
+        score += q17aScore;
+        document.getElementById('fb-q17a').innerHTML = `Security scoring: (${q17aScore}/2 Marks). Guide: Trick users via fake emails to steal data.`;
+        document.getElementById('fb-q17a').className = q17aScore === 2 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q17a').style.display="block";
+
+        let q17b = document.getElementById('q17b').value;
+        let q17bScore = 0;
+        if (verifyKeywords(q17b, ["symbol", "number", "length", "case", "capital", "character", "long"]) >= 2) q17bScore = 2;
+        else if (verifyKeywords(q17b, ["symbol", "number", "length", "case"]) >= 1) q17bScore = 1;
+        score += q17bScore;
+        document.getElementById('fb-q17b').innerHTML = `Password grading matrix: (${q17bScore}/2 Marks). Guide: Use combinations of symbols, digits, and upper/lowercase mixed styles.`;
+        document.getElementById('fb-q17b').className = q17bScore === 2 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q17b').style.display="block";
+
+        // Q18 Private vs Public Data
+        let q18Text = document.getElementById('q18').value;
+        let q18Score = 0;
+        if (verifyKeywords(q18Text, ["private", "secure", "identity", "theft", "password", "address"]) >= 2) q18Score += 2;
+        if (verifyKeywords(q18Text, ["public", "safe", "share", "weather", "news"]) >= 2) q18Score += 2;
+        score += q18Score;
+        document.getElementById('fb-q18').innerHTML = `Data path evaluation score: (${q18Score}/4 Marks). Guide: Private data must stay secure (e.g. password); public data is non-sensitive.`;
+        document.getElementById('fb-q18').className = q18Score === 4 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q18').style.display="block";
+
+        // Q19 Academic Validation
+        let q19Text = document.getElementById('q19').value;
+        let q19Score = 0;
+        if (verifyKeywords(q19Text, ["fake", "inaccurate", "verify", "true", "bias", "false"]) >= 1) q19Score += 2;
+        if (verifyKeywords(q19Text, [".edu", ".gov", "author", "update", "citation", "reference"]) >= 1) q19Score += 2;
+        score += q19Score;
+        document.getElementById('fb-q19').innerHTML = `Reliability Verification: (${q19Score}/4 Marks). Guide: Essential to evaluate to stop misinformation. Look for trusted TLD extensions or author profiles.`;
+        document.getElementById('fb-q19').className = q19Score === 4 ? "feedback correct" : "feedback incorrect";
+        document.getElementById('fb-q19').style.display="block";
+
+
+        // FINAL DASHBOARD CALCULATION DISPLAY
+        let name = document.getElementById('student-name').value || "Candidate";
+        let cNum = document.getElementById('center-num').value || "XXXXX";
+        let candNum = document.getElementById('candidate-num').value || "XXXX";
+
+        document.getElementById('student-summary').innerHTML = `<strong>Student name:</strong> ${name} | <strong>Center Number:</strong> ${cNum} | <strong>Candidate ID:</strong> ${candNum}`;
+        document.getElementById('total-score').innerHTML = `${score} / 80`;
+
+        let grade = "Needs Improvement";
+        if (score >= 64) grade = "Grade A (Excellent)";
+        else if (score >= 40) grade = "Grade B (Pass)";
+
+        document.getElementById('grade-display').innerHTML = `Grade Result: <strong>${grade}</strong>`;
+        
+        document.getElementById('result-panel').style.display = "block";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        let allInputs = document.querySelectorAll('input, textarea, select, button');
+        allInputs.forEach(input => {
+            if(input.className !== 'submit-btn') input.disabled = true;
+        });
+    }
+</script>
+
+</body>
+</html>
